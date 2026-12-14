@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { FolderPlus, Plus, Trash2 } from 'lucide-react';
+import { FolderPlus, Image as ImageIcon, Plus, Trash2 } from 'lucide-react';
 import { DashboardShell } from '@/layouts/DashboardShell';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useAuth } from '@/contexts/AuthContext';
@@ -28,6 +28,7 @@ export function MenuPage() {
   const [itemNameTa, setItemNameTa] = useState('');
   const [descEn, setDescEn] = useState('');
   const [descTa, setDescTa] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
   const [priceInr, setPriceInr] = useState('150');
   const [isVeg, setIsVeg] = useState(true);
   const [savingItem, setSavingItem] = useState(false);
@@ -128,6 +129,7 @@ export function MenuPage() {
         name_ta: itemNameTa.trim(),
         description_en: descEn.trim(),
         description_ta: descTa.trim(),
+        image_url: imageUrl.trim(),
         price_paise: Math.round(numericInr * 100),
         is_veg: isVeg,
         is_available: true,
@@ -141,6 +143,7 @@ export function MenuPage() {
       setItemNameTa('');
       setDescEn('');
       setDescTa('');
+      setImageUrl('');
       setPriceInr('150');
       await loadMenu();
     } finally {
@@ -296,6 +299,13 @@ export function MenuPage() {
                 placeholder={t.menu.descTa}
                 className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
+              <input
+                type="text"
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder={t.menu.imageUrl}
+                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none sm:col-span-2 lg:col-span-2"
+              />
               <div className="flex items-center gap-3">
                 <input
                   type="number"
@@ -361,10 +371,26 @@ export function MenuPage() {
                     return (
                       <tr key={item.id} className="hover:bg-slate-50/70">
                         <td className="px-4 py-3">
-                          <p className="font-bold text-slate-900">{item.name_en}</p>
-                          {item.name_ta && (
-                            <p className="text-[11px] text-slate-500">{item.name_ta}</p>
-                          )}
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-200/60 bg-[#FFFDF9] shadow-xs">
+                              {item.image_url ? (
+                                <img
+                                  src={item.image_url}
+                                  alt={item.name_en}
+                                  className="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <ImageIcon className="h-4 w-4 text-slate-300" />
+                              )}
+                            </div>
+                            <div>
+                              <p className="font-bold text-slate-900">{item.name_en}</p>
+                              {item.name_ta && (
+                                <p className="text-[11px] text-slate-500">{item.name_ta}</p>
+                              )}
+                            </div>
+                          </div>
                         </td>
                         <td className="px-4 py-3 text-slate-600">
                           {cat

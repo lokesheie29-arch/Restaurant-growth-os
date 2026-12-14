@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FCF9F3"/>
+      <stop offset="100%" stop-color="#F2ECE1"/>
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B2A1E" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#3B2A1E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3B2A1E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassOuter" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A6B20"/>
+      <stop offset="22%" stop-color="#F6D57A"/>
+      <stop offset="48%" stop-color="#D39D3B"/>
+      <stop offset="78%" stop-color="#FCE49C"/>
+      <stop offset="100%" stop-color="#875B18"/>
+    </linearGradient>
+    <linearGradient id="brassInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#785012"/>
+      <stop offset="50%" stop-color="#C99232"/>
+      <stop offset="100%" stop-color="#F6D67D"/>
+    </linearGradient>
+    <linearGradient id="brassRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B78328"/>
+      <stop offset="35%" stop-color="#FFF0B8"/>
+      <stop offset="70%" stop-color="#D9A343"/>
+      <stop offset="100%" stop-color="#8A5E19"/>
+    </linearGradient>
+    <radialGradient id="coffeeBase" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#6B3E26"/>
+      <stop offset="65%" stop-color="#4A2816"/>
+      <stop offset="100%" stop-color="#2E160B"/>
+    </radialGradient>
+    <radialGradient id="foamTop" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="50%" stop-color="#EED4B0"/>
+      <stop offset="85%" stop-color="#C99768"/>
+      <stop offset="100%" stop-color="#9B673D"/>
+    </radialGradient>
+    <radialGradient id="beanGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#75472E"/>
+      <stop offset="55%" stop-color="#452514"/>
+      <stop offset="100%" stop-color="#261208"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- Ambient floor shadows -->
+  <ellipse cx="400" cy="602" rx="220" ry="62" fill="url(#floorShadow)"/>
+  <ellipse cx="585" cy="596" rx="52" ry="18" fill="url(#floorShadow)"/>
+
+  <!-- Steam wisps -->
+  <path d="M355 240 C340 205, 375 175, 358 135" stroke="#FFFDF9" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+  <path d="M405 225 C425 185, 390 155, 412 110" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round" opacity="0.65"/>
+  <path d="M452 242 C465 210, 440 185, 456 150" stroke="#FFFDF9" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Dabarah (wide brass saucer bowl) -->
+  <path d="M232 480 C235 556, 295 595, 400 595 C505 595, 565 556, 568 480 Z" fill="url(#brassOuter)"/>
+  <ellipse cx="400" cy="480" rx="176" ry="52" fill="url(#brassRim)"/>
+  <ellipse cx="400" cy="482" rx="164" ry="44" fill="url(#brassInner)"/>
+  <ellipse cx="400" cy="492" rx="146" ry="34" fill="#633D12" opacity="0.45"/>
+
+  <!-- Subtle coffee ring inside dabarah -->
+  <ellipse cx="400" cy="500" rx="112" ry="24" fill="#8C5327" opacity="0.35"/>
+
+  <!-- Tumbler (brass cup inside dabarah) -->
+  <path d="M294 316 L312 502 C315 524, 353 536, 400 536 C447 536, 485 524, 488 502 L506 316 Z" fill="url(#brassOuter)"/>
+  <!-- Specular highlight on tumbler -->
+  <path d="M324 334 L336 508 C345 513, 354 516, 362 517 L354 336 Z" fill="#FFF7D6" opacity="0.42"/>
+
+  <!-- Tumbler flared rim -->
+  <ellipse cx="400" cy="316" rx="116" ry="34" fill="url(#brassRim)"/>
+  <ellipse cx="400" cy="316" rx="104" ry="27" fill="url(#coffeeBase)"/>
+
+  <!-- Frothy milk coffee foam -->
+  <ellipse cx="400" cy="318" rx="98" ry="24" fill="url(#foamTop)"/>
+  <!-- Micro foam bubbles -->
+  <circle cx="356" cy="314" r="5" fill="#FFFDF9" opacity="0.85"/>
+  <circle cx="372" cy="322" r="3.5" fill="#FFFDF9" opacity="0.8"/>
+  <circle cx="430" cy="313" r="4.5" fill="#FFFDF9" opacity="0.85"/>
+  <circle cx="446" cy="321" r="3" fill="#FFFDF9" opacity="0.75"/>
+  <circle cx="398" cy="309" r="3" fill="#B87A4B" opacity="0.55"/>
+  <circle cx="412" cy="326" r="2.5" fill="#B87A4B" opacity="0.5"/>
+
+  <!-- Roasted coffee beans on the side -->
+  <g transform="translate(566 572) rotate(-22)">
+    <ellipse cx="0" cy="0" rx="22" ry="15" fill="url(#beanGrad)"/>
+    <path d="M-16 0 Q0 -5 16 0" stroke="#1E0C05" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(604 585) rotate(18)">
+    <ellipse cx="0" cy="0" rx="20" ry="13.5" fill="url(#beanGrad)"/>
+    <path d="M-14 0 Q0 4 14 0" stroke="#1E0C05" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(585 604) rotate(-8)">
+    <ellipse cx="0" cy="0" rx="18" ry="12" fill="url(#beanGrad)"/>
+    <path d="M-12 0 Q0 -3 12 0" stroke="#1E0C05" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

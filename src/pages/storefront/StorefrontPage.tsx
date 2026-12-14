@@ -562,25 +562,49 @@ export function StorefrontPage({ customDomain }: { customDomain?: string }) {
                       return (
                         <div
                           key={item.id}
-                          className="flex flex-col justify-between rounded-xl border border-slate-200 p-4 transition hover:border-indigo-200"
+                          className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
                         >
                           <div>
-                            <div className="flex items-start justify-between gap-2">
-                              <h3 className="text-sm font-bold text-slate-900">{title}</h3>
-                              <span
-                                className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
-                                  item.is_veg
-                                    ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/30'
-                                    : 'bg-rose-50 text-rose-700 ring-1 ring-rose-600/30'
-                                }`}
-                              >
-                                {item.is_veg ? 'VEG' : 'NON-VEG'}
-                              </span>
+                            {item.image_url && (
+                              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-amber-100/70 bg-[#F7F3EC]">
+                                <img
+                                  src={item.image_url}
+                                  alt={title}
+                                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                  loading="lazy"
+                                />
+                                <span
+                                  className={`absolute top-3 right-3 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase shadow-xs backdrop-blur-xs ${
+                                    item.is_veg
+                                      ? 'bg-emerald-50/95 text-emerald-700 ring-1 ring-emerald-600/30'
+                                      : 'bg-rose-50/95 text-rose-700 ring-1 ring-rose-600/30'
+                                  }`}
+                                >
+                                  {item.is_veg ? 'VEG' : 'NON-VEG'}
+                                </span>
+                              </div>
+                            )}
+
+                            <div className="p-4 pb-0">
+                              <div className="flex items-start justify-between gap-2">
+                                <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+                                {!item.image_url && (
+                                  <span
+                                    className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                                      item.is_veg
+                                        ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/30'
+                                        : 'bg-rose-50 text-rose-700 ring-1 ring-rose-600/30'
+                                    }`}
+                                  >
+                                    {item.is_veg ? 'VEG' : 'NON-VEG'}
+                                  </span>
+                                )}
+                              </div>
+                              {desc && <p className="mt-1 text-xs text-slate-500">{desc}</p>}
                             </div>
-                            {desc && <p className="mt-1 text-xs text-slate-500">{desc}</p>}
                           </div>
 
-                          <div className="mt-4 flex items-center justify-between">
+                          <div className="mt-4 flex items-center justify-between px-4 pb-4">
                             <span className="font-display text-sm font-bold text-slate-900">
                               {formatInr(item.price_paise)}
                             </span>
