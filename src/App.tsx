@@ -10,6 +10,8 @@ import { LoginPage } from '@/pages/auth/LoginPage';
 import { SignupPage } from '@/pages/auth/SignupPage';
 import { OnboardingPage } from '@/pages/auth/OnboardingPage';
 import { OverviewPage } from '@/pages/dashboard/OverviewPage';
+import { MenuPage } from '@/pages/dashboard/MenuPage';
+import { OrdersPage } from '@/pages/dashboard/OrdersPage';
 import { ProfilePage } from '@/pages/dashboard/ProfilePage';
 import { DomainsPage } from '@/pages/dashboard/DomainsPage';
 import { BillingReadinessPage } from '@/pages/dashboard/BillingReadinessPage';
@@ -55,6 +57,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requireRestaurant>
             <OverviewPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/menu"
+        element={
+          <ProtectedRoute requireRestaurant>
+            <MenuPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/orders"
+        element={
+          <ProtectedRoute requireRestaurant>
+            <OrdersPage />
           </ProtectedRoute>
         }
       />

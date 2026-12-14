@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import {
+  formatInr,
   isPlatformHostname,
   isValidDomain,
   isValidSlug,
@@ -68,6 +69,8 @@ describe('Validation, Bilingual i18n, and Authentication-Protected Routes', () =
     expect(isValidDomain('localhost')).toBe(false);
     expect(isPlatformHostname('localhost', 'restaurantgrowth.app')).toBe(true);
     expect(isPlatformHostname('order.madrasspice.in', 'restaurantgrowth.app')).toBe(false);
+    expect(formatInr(15000)).toBe('₹150');
+    expect(formatInr(15050)).toBe('₹150.50');
   });
 
   it('redirects unauthenticated users from /dashboard and /onboarding to /login', () => {

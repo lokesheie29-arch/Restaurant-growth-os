@@ -61,6 +61,255 @@ export type Database = {
           },
         ];
       };
+      menu_categories: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name_en: string;
+          name_ta: string;
+          restaurant_id: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name_en: string;
+          name_ta?: string;
+          restaurant_id: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name_en?: string;
+          name_ta?: string;
+          restaurant_id?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'menu_categories_restaurant_id_fkey';
+            columns: ['restaurant_id'];
+            isOneToOne: false;
+            referencedRelation: 'restaurants';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      menu_items: {
+        Row: {
+          category_id: string | null;
+          created_at: string;
+          description_en: string;
+          description_ta: string;
+          id: string;
+          image_url: string;
+          is_available: boolean;
+          is_veg: boolean;
+          name_en: string;
+          name_ta: string;
+          price_paise: number;
+          restaurant_id: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_id?: string | null;
+          created_at?: string;
+          description_en?: string;
+          description_ta?: string;
+          id?: string;
+          image_url?: string;
+          is_available?: boolean;
+          is_veg?: boolean;
+          name_en: string;
+          name_ta?: string;
+          price_paise: number;
+          restaurant_id: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          category_id?: string | null;
+          created_at?: string;
+          description_en?: string;
+          description_ta?: string;
+          id?: string;
+          image_url?: string;
+          is_available?: boolean;
+          is_veg?: boolean;
+          name_en?: string;
+          name_ta?: string;
+          price_paise?: number;
+          restaurant_id?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'menu_items_category_id_fkey';
+            columns: ['category_id'];
+            isOneToOne: false;
+            referencedRelation: 'menu_categories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'menu_items_restaurant_id_fkey';
+            columns: ['restaurant_id'];
+            isOneToOne: false;
+            referencedRelation: 'restaurants';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      order_items: {
+        Row: {
+          created_at: string;
+          id: string;
+          item_name_en: string;
+          item_name_ta: string;
+          line_total_paise: number;
+          menu_item_id: string | null;
+          order_id: string;
+          quantity: number;
+          restaurant_id: string;
+          unit_price_paise: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          item_name_en: string;
+          item_name_ta?: string;
+          line_total_paise: number;
+          menu_item_id?: string | null;
+          order_id: string;
+          quantity: number;
+          restaurant_id: string;
+          unit_price_paise: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          item_name_en?: string;
+          item_name_ta?: string;
+          line_total_paise?: number;
+          menu_item_id?: string | null;
+          order_id?: string;
+          quantity?: number;
+          restaurant_id?: string;
+          unit_price_paise?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'order_items_menu_item_id_fkey';
+            columns: ['menu_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'menu_items';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'order_items_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'order_items_restaurant_id_fkey';
+            columns: ['restaurant_id'];
+            isOneToOne: false;
+            referencedRelation: 'restaurants';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      orders: {
+        Row: {
+          created_at: string;
+          currency: string;
+          customer_name: string;
+          customer_phone: string;
+          id: string;
+          notes: string;
+          order_number: string;
+          order_type: string;
+          payment_method: string;
+          payment_status: string;
+          razorpay_order_id: string | null;
+          razorpay_payment_id: string | null;
+          restaurant_id: string;
+          status: string;
+          subtotal_paise: number;
+          table_or_address: string;
+          tax_paise: number;
+          total_paise: number;
+          tracking_token: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          currency?: string;
+          customer_name: string;
+          customer_phone: string;
+          id?: string;
+          notes?: string;
+          order_number: string;
+          order_type: string;
+          payment_method: string;
+          payment_status?: string;
+          razorpay_order_id?: string | null;
+          razorpay_payment_id?: string | null;
+          restaurant_id: string;
+          status?: string;
+          subtotal_paise: number;
+          table_or_address?: string;
+          tax_paise?: number;
+          total_paise: number;
+          tracking_token?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          currency?: string;
+          customer_name?: string;
+          customer_phone?: string;
+          id?: string;
+          notes?: string;
+          order_number?: string;
+          order_type?: string;
+          payment_method?: string;
+          payment_status?: string;
+          razorpay_order_id?: string | null;
+          razorpay_payment_id?: string | null;
+          restaurant_id?: string;
+          status?: string;
+          subtotal_paise?: number;
+          table_or_address?: string;
+          tax_paise?: number;
+          total_paise?: number;
+          tracking_token?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'orders_restaurant_id_fkey';
+            columns: ['restaurant_id'];
+            isOneToOne: false;
+            referencedRelation: 'restaurants';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -210,6 +459,8 @@ export type Database = {
       };
       restaurants: {
         Row: {
+          accept_pay_at_counter: boolean;
+          accepting_orders: boolean;
           city: string;
           contact_email: string;
           contact_phone: string;
@@ -222,6 +473,8 @@ export type Database = {
           id: string;
           name: string;
           razorpay_account_label: string;
+          razorpay_key_id: string;
+          razorpay_mode: string;
           razorpay_onboarding_status: string;
           slug: string;
           state: string;
@@ -233,6 +486,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          accept_pay_at_counter?: boolean;
+          accepting_orders?: boolean;
           city?: string;
           contact_email?: string;
           contact_phone?: string;
@@ -245,6 +500,8 @@ export type Database = {
           id?: string;
           name: string;
           razorpay_account_label?: string;
+          razorpay_key_id?: string;
+          razorpay_mode?: string;
           razorpay_onboarding_status?: string;
           slug: string;
           state?: string;
@@ -255,6 +512,8 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          accept_pay_at_counter?: boolean;
+          accepting_orders?: boolean;
           city?: string;
           contact_email?: string;
           contact_phone?: string;
@@ -267,6 +526,8 @@ export type Database = {
           id?: string;
           name?: string;
           razorpay_account_label?: string;
+          razorpay_key_id?: string;
+          razorpay_mode?: string;
           razorpay_onboarding_status?: string;
           slug?: string;
           state?: string;
@@ -308,9 +569,32 @@ export type Database = {
         };
         Returns: Database['public']['Tables']['restaurant_domains']['Row'];
       };
+      create_customer_order: {
+        Args: {
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_items?: Json;
+          p_notes?: string;
+          p_order_type: string;
+          p_payment_method?: string;
+          p_restaurant_id: string;
+          p_table_or_address?: string;
+        };
+        Returns: Json;
+      };
+      get_public_menu: {
+        Args: { p_restaurant_id: string };
+        Returns: Json;
+      };
+      get_public_order_status: {
+        Args: { p_order_id: string; p_tracking_token: string };
+        Returns: Json;
+      };
       get_public_storefront: {
         Args: { p_domain?: string; p_slug?: string };
         Returns: {
+          accept_pay_at_counter: boolean;
+          accepting_orders: boolean;
           city: string;
           country: string;
           cuisine_type: string;
@@ -319,6 +603,8 @@ export type Database = {
           id: string;
           name: string;
           primary_domain: string | null;
+          razorpay_enabled: boolean;
+          razorpay_key_id: string;
           slug: string;
           state: string;
           status: string;
@@ -341,6 +627,29 @@ export type Database = {
         Args: { p_domain_id: string };
         Returns: Database['public']['Tables']['restaurant_domains']['Row'];
       };
+      save_restaurant_razorpay_config: {
+        Args: {
+          p_accept_pay_at_counter?: boolean;
+          p_accepting_orders?: boolean;
+          p_account_label?: string;
+          p_key_id: string;
+          p_key_secret?: string;
+          p_mode?: string;
+          p_restaurant_id: string;
+          p_webhook_secret?: string;
+        };
+        Returns: Database['public']['Tables']['restaurants']['Row'];
+      };
+      server_get_razorpay_credentials: {
+        Args: { p_restaurant_id: string };
+        Returns: {
+          key_id: string;
+          key_secret: string;
+          mode: string;
+          restaurant_id: string;
+          webhook_secret: string;
+        }[];
+      };
       set_primary_restaurant_domain: {
         Args: { p_domain_id: string };
         Returns: Database['public']['Tables']['restaurant_domains']['Row'];
@@ -353,6 +662,10 @@ export type Database = {
           p_verification_method?: string;
         };
         Returns: Database['public']['Tables']['restaurant_domains']['Row'];
+      };
+      update_order_status: {
+        Args: { p_order_id: string; p_status: string };
+        Returns: Database['public']['Tables']['orders']['Row'];
       };
     };
     Enums: {
@@ -369,4 +682,70 @@ export type Restaurant = Database['public']['Tables']['restaurants']['Row'];
 export type RestaurantMembership = Database['public']['Tables']['restaurant_memberships']['Row'];
 export type RestaurantDomain = Database['public']['Tables']['restaurant_domains']['Row'];
 export type AuditLog = Database['public']['Tables']['audit_logs']['Row'];
-export type PublicStorefront = Database['public']['Functions']['get_public_storefront']['Returns'][number];
+export type MenuCategory = Database['public']['Tables']['menu_categories']['Row'];
+export type MenuItem = Database['public']['Tables']['menu_items']['Row'];
+export type Order = Database['public']['Tables']['orders']['Row'];
+export type OrderItem = Database['public']['Tables']['order_items']['Row'];
+export type PublicStorefront =
+  Database['public']['Functions']['get_public_storefront']['Returns'][number];
+
+export interface PublicMenuCategory {
+  id: string;
+  name_en: string;
+  name_ta: string;
+  sort_order: number;
+}
+
+export interface PublicMenuItem {
+  id: string;
+  category_id: string | null;
+  name_en: string;
+  name_ta: string;
+  description_en: string;
+  description_ta: string;
+  price_paise: number;
+  is_veg: boolean;
+  is_available: boolean;
+  image_url: string;
+  sort_order: number;
+}
+
+export interface PublicMenuPayload {
+  categories: PublicMenuCategory[];
+  items: PublicMenuItem[];
+}
+
+export interface PublicOrderCreated {
+  order_id: string;
+  order_number: string;
+  tracking_token: string;
+  subtotal_paise: number;
+  tax_paise: number;
+  total_paise: number;
+  status: string;
+  payment_method: string;
+  payment_status: string;
+}
+
+export interface PublicOrderDetails {
+  id: string;
+  restaurant_id: string;
+  order_number: string;
+  customer_name: string;
+  order_type: string;
+  subtotal_paise: number;
+  tax_paise: number;
+  total_paise: number;
+  payment_method: string;
+  payment_status: string;
+  status: string;
+  created_at: string;
+  items: {
+    id: string;
+    item_name_en: string;
+    item_name_ta: string;
+    unit_price_paise: number;
+    quantity: number;
+    line_total_paise: number;
+  }[];
+}

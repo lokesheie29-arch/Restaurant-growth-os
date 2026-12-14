@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Building2,
   ChefHat,
+  ClipboardList,
   CreditCard,
   ExternalLink,
   Globe2,
@@ -13,6 +14,7 @@ import {
   ScrollText,
   ShieldCheck,
   UserCog,
+  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -42,6 +44,8 @@ export function DashboardShell({
 
   const ownerNav = [
     { to: '/dashboard', label: t.nav.overview, icon: LayoutDashboard, end: true },
+    { to: '/dashboard/menu', label: t.nav.menu, icon: UtensilsCrossed, end: false },
+    { to: '/dashboard/orders', label: t.nav.orders, icon: ClipboardList, end: false },
     { to: '/dashboard/domains', label: t.nav.domains, icon: Globe2, end: false },
     {
       to: '/dashboard/billing-readiness',

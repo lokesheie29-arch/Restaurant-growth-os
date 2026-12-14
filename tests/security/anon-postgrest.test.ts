@@ -17,14 +17,18 @@ const anonClient = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   },
 });
 
-describe('Live Supabase Anon / PostgREST Boundary Security', () => {
-  it('prevents unauthenticated reads on protected multi-tenant tables', async () => {
+describe('Live Supabase Anon / PostgREST Boundary Security (Phase 1 & 2)', () => {
+  it('prevents unauthenticated reads on protected multi-tenant and order tables', async () => {
     const tables = [
       'profiles',
       'restaurants',
       'restaurant_memberships',
       'restaurant_domains',
       'audit_logs',
+      'menu_categories',
+      'menu_items',
+      'orders',
+      'order_items',
     ] as const;
 
     for (const table of tables) {
@@ -34,7 +38,7 @@ describe('Live Supabase Anon / PostgREST Boundary Security', () => {
     }
   });
 
-  it('blocks anonymous execution of onboarding, domain, and admin RPCs', async () => {
+  it('blocks anonymous execution of onboarding, domain, Razorpay, order-status, and admin RPCs', async () => {
     const { error: regErr } = await anonClient.rpc('register_restaurant', {
       p_name: 'Anon Hack Restaurant',
       p_slug: 'anon-hack-restaurant',
@@ -58,6 +62,45 @@ describe('Live Supabase Anon / PostgREST Boundary Security', () => {
       p_verification_status: 'verified',
     });
     expect(adminDomErr).toBeTruthy();
+
+    const { error: rzpSaveErr } = await anonClient.rpc('save_restaurant_razorpay_config', {
+      p_restaurant_id: '00000000-0000-0000-0000-000000000000',
+      p_key_id: 'rzp_test_hack123',
+      p_key_secret: 'secret',
+    });
+    expect(rzpSaveErr).toBeTruthy();
+
+    const { error: rzpCredsErr } = await anonClient.rpc('server_get_razorpay_credentials', {
+      p_restaurant_id: '00000000-0000-0000-0000-000000000000',
+    });
+    expect(rzpCredsErr).toBeTruthy();
+
+    const { error: orderUpdErr } = await anonClient.rpc('update_order_status', {
+      p_order_id: '00000000-0000-0000-0000-000000000000',
+      p_status: 'confirmed',
+    });
+    expect(orderUpdErr).toBeTruthy();
+  });
+
+  it('rejects fabricated customer orders and protects order status lookup by tracking token', async () => {
+    const { error: fakeOrderErr } = await anonClient.rpc('create_customer_order', {
+      p_restaurant_id: '00000000-0000-0000-0000-000000000000',
+      p_customer_name: 'Test Customer',
+      p_customer_phone: '+919876543210',
+      p_order_type: 'pickup',
+      p_items: [{ menu_item_id: '00000000-0000-0000-0000-000000000000', quantity: 1 }],
+    });
+    expect(fakeOrderErr).toBeTruthy();
+
+    const { data: orderLookup, error: lookupErr } = await anonClient.rpc(
+      'get_public_order_status',
+      {
+        p_order_id: '00000000-0000-0000-0000-000000000000',
+        p_tracking_token: 'invalid-token',
+      }
+    );
+    expect(lookupErr).toBeNull();
+    expect(orderLookup).toBeNull();
   });
 
   it('allows public storefront lookup RPC safely without exposing tenant data', async () => {

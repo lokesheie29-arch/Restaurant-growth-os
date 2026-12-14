@@ -15,6 +15,15 @@ const styleMap: Record<string, string> = {
   canceled: 'bg-rose-50 text-rose-700 ring-rose-600/20',
   past_due: 'bg-orange-50 text-orange-700 ring-orange-600/20',
   archived: 'bg-slate-100 text-slate-500 ring-slate-400/20',
+  pending_payment: 'bg-amber-50 text-amber-700 ring-amber-600/20',
+  placed: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
+  confirmed: 'bg-sky-50 text-sky-700 ring-sky-600/20',
+  preparing: 'bg-violet-50 text-violet-700 ring-violet-600/20',
+  ready: 'bg-teal-50 text-teal-700 ring-teal-600/20',
+  completed: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+  cancelled: 'bg-rose-50 text-rose-700 ring-rose-600/20',
+  paid: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+  unpaid: 'bg-slate-100 text-slate-700 ring-slate-500/20',
 };
 
 export function StatusBadge({ value, label }: { value: string; label?: string }) {
